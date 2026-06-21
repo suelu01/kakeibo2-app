@@ -1,0 +1,16 @@
+{
+  "name": "暮らしの帳簿",
+  "short_name": "暮らしの帳簿",
+  "description": "シンプルな家計簿・スケジュール管理アプリ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFCF8",
+  "theme_color": "#4A5D23",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

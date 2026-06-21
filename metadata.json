@@ -1,0 +1,6 @@
+{
+  "name": "kakeibo-master",
+  "description": "Smart household account book integrating calendar, sorting, and income/expenditure management",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

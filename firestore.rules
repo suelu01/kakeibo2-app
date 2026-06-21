@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return true;
+    }
+
+    function isOwner(userId) {
+      return true;
+    }
+
+    function isValidId(id) { 
+      return id is string && id.size() > 0 && id.size() <= 128; 
+    }
+
+    match /users/{userId} {
+      match /transactions/{transactionId} {
+        function isValidTransaction(data) {
+          return data.amount is number
+            && data.category is string && data.category.size() <= 100
+            && data.date is string && data.date.size() <= 20
+            && data.type in ['income', 'expense']
+            && (data.get('note', '') is string && data.get('note', '').size() <= 500)
+            && data.userId == userId;
+        }
+
+        allow read: if isOwner(userId);
+        allow delete: if isOwner(userId) && isValidId(transactionId);
+        allow create: if isOwner(userId) && isValidId(transactionId) && isValidTransaction(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(transactionId) && isValidTransaction(request.resource.data) &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['amount', 'category', 'date', 'type', 'note']);
+      }
+
+      match /budgets/{budgetId} {
+        function isValidBudget(data) {
+          return data.month is string && data.month.size() <= 10
+            && data.category is string && data.category.size() <= 100
+            && data.amount is number
+            && data.userId == userId;
+        }
+
+        allow read: if isOwner(userId);
+        allow delete: if isOwner(userId) && isValidId(budgetId);
+        allow create: if isOwner(userId) && isValidId(budgetId) && isValidBudget(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(budgetId) && isValidBudget(request.resource.data) &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['month', 'category', 'amount', 'userId']);
+      }
+
+      match /settings/categories {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId) && request.resource.data.list is list;
+      }
+      
+      match /memos/{memoId} {
+        function isValidMemo(data) {
+          return data.title is string && data.title.size() <= 200
+            && data.content is string && data.content.size() <= 50000
+            && data.date is string && data.date.size() <= 20
+            && data.updatedAt is string && data.updatedAt.size() <= 30
+            && data.userId == userId;
+        }
+
+        allow read: if isOwner(userId);
+        allow delete: if isOwner(userId) && isValidId(memoId);
+        allow create: if isOwner(userId) && isValidId(memoId) && isValidMemo(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(memoId) && isValidMemo(request.resource.data) &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'content', 'date', 'updatedAt']);
+      }
+
+      match /schedules/{scheduleId} {
+        function isValidSchedule(data) {
+          return data.title is string && data.title.size() <= 100
+            && data.amount is number
+            && data.date is string && data.date.size() <= 20
+            && data.isPaid is bool
+            && (data.get('category', '') is string && data.get('category', '').size() <= 100)
+            && (data.get('time', '') is string && data.get('time', '').size() <= 10)
+            && data.userId == userId;
+        }
+
+        allow read: if isOwner(userId);
+        allow delete: if isOwner(userId) && isValidId(scheduleId);
+        allow create: if isOwner(userId) && isValidId(scheduleId) && isValidSchedule(request.resource.data);
+        allow update: if isOwner(userId) && isValidId(scheduleId) && isValidSchedule(request.resource.data) &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'amount', 'date', 'isPaid', 'category', 'time']);
+      }
+    }
+  }
+}

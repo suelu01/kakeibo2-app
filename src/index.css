@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-natural-bg: #F8F5F2;
+  --color-natural-text: #4A4A4A;
+  --color-natural-primary: #5F7161;
+  --color-natural-accent: #D4A373;
+  --color-natural-value: #6D8299;
+  --color-natural-leaf: #829460;
+  --color-natural-sand: #B99B6B;
+  --color-natural-border: #E5D9B6;
+  --color-natural-paper: #FEFEFA;
+  --color-natural-light-border: #F0EBE3;
+
+  --font-serif: "Georgia", serif;
+  --font-sans: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  
+  --shadow-card: 0 4px 15px rgba(0,0,0,0.03);
+  --shadow-paper: 2px 2px 0px #E5D9B6;
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

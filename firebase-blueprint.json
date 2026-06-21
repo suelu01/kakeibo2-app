@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single income or expense record",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "note": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["amount", "category", "date", "type", "userId"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Budget allocation for a specific month and category",
+      "type": "object",
+      "properties": {
+        "month": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["month", "category", "amount", "userId"]
+    },
+    "Schedule": {
+      "title": "Schedule",
+      "description": "Scheduled payment",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "isPaid": { "type": "boolean" },
+        "category": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "amount", "date", "isPaid", "userId"]
+    }
+  },
+  "firestore": {
+    "users/{userId}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "User transactions"
+    },
+    "users/{userId}/budgets/{budgetId}": {
+      "schema": "Budget",
+      "description": "User monthly budgets"
+    },
+    "users/{userId}/schedules/{scheduleId}": {
+      "schema": "Schedule",
+      "description": "User scheduled payments"
+    }
+  }
+}
